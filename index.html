@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AVA'S TINY EDITOR</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <h1>WELCOME TO AVA'S TINY EDITOR</h1>
+        <button id="enter">CLICK</button>
+    </div>
+
+    <div class="container" id="main-content">
+        <div id="dark-mode-toggle" title="الوضع الداكن">
+            <span class="mode-icon">🌙</span>
+        </div>
+
+        <div class="img">
+            <div class="img-box">
+                <img id="img">
+                <canvas id="canvas"></canvas>
+                <div id="loading-spinner"></div> 
+            </div>
+
+            <div class="upload">
+                <label for="upload">Upload Image</label>
+                <input type="file" id="upload">
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filters-actions">
+                <button id="undo-btn" disabled>Undo</button>
+                <button id="redo-btn" disabled>Redo</button>
+            </div>
+
+            <ul>
+                <li><label>Saturate</label><input type="range" id="saturate" min="0" max="200" value="100"></li>
+                <li><label>Contrast</label><input type="range" id="contrast" min="0" max="200" value="100"></li>
+                <li><label>Brightness</label><input type="range" id="brightness" min="0" max="200" value="100"></li>
+                <li><label>Sepia</label><input type="range" id="sepia" min="0" max="200" value="0"></li>
+                <li><label>Grayscale</label><input type="range" id="grayscale" step="0.1" min="0" max="1" value="0"></li>
+                <li><label>Blur</label><input type="range" id="blur" step="0.1" min="0" max="10" value="0"></li>
+                <li><label>Hue Rotate</label><input type="range" id="hue-rotate" min="0" max="350" value="0"></li>
+                <li>
+                    <a download="image.png" id="download">Download Image</a>
+                    <span onclick="resetValue()" id="reset-btn">Reset Filters</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="java.js"></script>
+</body>
+</html>
